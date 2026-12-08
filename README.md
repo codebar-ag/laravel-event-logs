@@ -4,7 +4,7 @@
 [![Downloads](https://img.shields.io/packagist/dt/codebar-ag/laravel-event-logs.svg)](https://packagist.org/packages/codebar-ag/laravel-event-logs/stats)
 [![License](https://img.shields.io/packagist/l/codebar-ag/laravel-event-logs.svg)](https://github.com/codebar-ag/laravel-event-logs/blob/main/LICENSE)
 [![PHP Version](https://img.shields.io/packagist/php-v/codebar-ag/laravel-event-logs?logo=php&logoColor=white)](https://packagist.org/packages/codebar-ag/laravel-event-logs)
-[![Laravel Version](https://img.shields.io/badge/Laravel-13.x%2B-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
+[![Laravel Version](https://img.shields.io/badge/Laravel-13.x-FF2D20?logo=laravel&logoColor=white)](https://laravel.com)
 [![Tests](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/run-tests.yml/badge.svg)](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/run-tests.yml)
 [![PHPStan](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/phpstan.yml/badge.svg)](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/phpstan.yml)
 [![Coverage](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/pest-coverage.yml/badge.svg)](https://github.com/codebar-ag/laravel-event-logs/actions/workflows/pest-coverage.yml)
@@ -27,8 +27,16 @@ This package records HTTP requests and model lifecycle events as rows in your da
 
 ## Requirements
 
-- Laravel 13+
-- PHP 8.5+
+| Version | PHP  | Laravel |
+|---------|------|---------|
+| v14.x   | ^8.5 (8.5, 8.6 and later) | 13 |
+| v13.x   | ^8.3 | ^13.0   |
+| v12.x   | ^8.4 | ^12.0   |
+
+The current release, v14.x, supports PHP 8.5 and later (8.6 included) with Laravel 13 only. Applications on PHP 8.3 or 8.4 stay on v13.x.
+
+You also need:
+
 - A database connection for event logs (can be your default connection, but a separate connection is recommended)
 
 ## Installation
@@ -156,6 +164,13 @@ Published defaults live in `config/laravel-event-logs.php`. Common keys (see the
 | Route skipping | `exclude_routes` (defaults loaded from `config/laravel-event-logs-exclude-routes-defaults.php` in the package), `exclude_routes_match` (`EVENT_LOGS_EXCLUDE_ROUTES_MATCH`: `auto` default, or `exact`, `wildcard`) |
 
 ## Upgrading
+
+### Upgrading to v14
+
+Only the requirements changed: v14 needs PHP 8.5 and Laravel 13. The public API, config and migration are the
+same as in v13.6, so no code changes are needed once your application runs on PHP 8.5.
+
+### Migrations
 
 The package ships **one** migration: [`database/migrations/2026_04_10_000000_create_event_logs_table.php`](database/migrations/2026_04_10_000000_create_event_logs_table.php). It creates `event_logs` with the full current schema (HTTP metrics columns, string `subject_id`, no Azure-era sync columns). If the table already exists, `up()` does nothing (safe when upgrading).
 
