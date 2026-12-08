@@ -28,7 +28,7 @@ This package records HTTP requests and model lifecycle events as rows in your da
 ## Requirements
 
 - Laravel 13+
-- PHP 8.3+
+- PHP 8.5+
 - A database connection for event logs (can be your default connection, but a separate connection is recommended)
 
 ## Installation
