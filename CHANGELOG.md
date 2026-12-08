@@ -4,6 +4,10 @@ All notable changes to `laravel-event-logs` will be documented in this file.
 
 ## Unreleased
 
+### Breaking
+
+- PHP 8.3–8.4 are no longer supported; PHP 8.5 is required.
+
 ### Added
 
 - `php artisan event-logs:schema:update` and [`EventLogsSchemaUpdater`](src/Database/EventLogsSchemaUpdater.php) to align an existing `event_logs` table (add missing columns/indexes, optional `subject_id` string conversion).
